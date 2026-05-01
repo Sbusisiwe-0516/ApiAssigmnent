@@ -20,7 +20,7 @@ public class UserRegistrationTests {
         String userRegistrationPayload = "{\n" +
                 "  \"firstName\": \"Tshifhiwa\",\n" +
                 "  \"lastName\": \"Rambau\",\n" +
-                "  \"email\": \"Group26Test@test.com\",\n" +
+                "  \"email\": \"Group29Test@test.com\",\n" +
                 "  \"password\": \"1234567!\",\n" +
                 "  \"confirmPassword\": \"1234567!\",\n" +
                 "  \"groupId\": \"c1ce77c4-bd1a-42ae-901f-fc3e534c55b8\"\n" +
