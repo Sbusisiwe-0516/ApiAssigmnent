@@ -86,4 +86,34 @@ public class UserRegistrationTests {
         System.out.println(("Response Body: " + response.getBody().asString()));
 
     }
+    @Test(priority = 4)
+    public void changeUserRoleToAdmin() {
+
+        // Define the API path for changing user role
+        String changeRolePath = "/admin/users/" + registeredUserId + "/role";
+
+        // Create the payload specifying the new role
+        String changeRolePayload = "{\n" +
+                "  \"role\": \"admin\"\n" +
+                "}";
+
+        // Send the PUT request with authorization
+        Response response = RestAssured.given()
+                .baseUri(BaseURL)                          // Base URL of the API
+                .basePath(changeRolePath)                  // Endpoint path including user ID
+                .header("Content-Type", "application/json")// Specify request body type
+                .header("Authorization", "Bearer " + adminToken) // Pass admin token for authorization
+                .body(changeRolePayload)                   // Attach payload with new role
+                .log().all()                               // Log request details
+                .put()                                     // Use PUT method to update role
+                .then().extract().response();              // Extract response
+
+        // Print response for debugging
+        System.out.println("Status Code: " + response.getStatusCode());
+        System.out.println("Response Body: " + response.getBody().asString());
+
+        // Assert that the role change was successful
+        Assert.assertEquals(response.getStatusCode(), 200, "Expected status code 200");
+    }
+
 }
